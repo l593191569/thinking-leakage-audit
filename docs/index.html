@@ -206,7 +206,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
     <span class="term">Think</span>, which writes an explicit reasoning trace, and
     <span class="term">NoThink</span>, which does not. Post-training in NoThink mode raises NoThink
     accuracy. <b>Thinking leakage</b> is the finding that a large part of that gain does not come
-    from a new NoThink skill: the checkpoint's NoThink hidden states move back along the base
+    from a new NoThink capability: the checkpoint's NoThink hidden states move along the base
     model's own Think-vs-NoThink axis, so the model partly re-enters its thinking mode while
     reporting that thinking is off.</dd>
     <dd>We make this measurable at a single layer <var>ℓ</var>. The
@@ -278,7 +278,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
     </div>
     <figcaption>Causal structure of a NoThink forward pass. <var>x</var> is the input,
     <var>&theta;</var> the weights, <var>&pi;</var> the thinking engagement and <var>Y</var> the
-    accuracy. Steering and counter-steering apply <code>do(&pi; = p)</code>: they set
+    performance (accuracy). Steering and counter-steering apply <code>do(&pi; = p)</code>: they set
     <var>&pi;</var> directly and cut the arrows into it, leaving
     <var>&theta;</var>&nbsp;&rarr;&nbsp;<var>Y</var> and <var>x</var>&nbsp;&rarr;&nbsp;<var>Y</var>
     intact.</figcaption>
@@ -289,17 +289,18 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
 <section>
   <h2><span class="num">01</span>Does leakage occur?</h2>
   <p>We measure, for every checkpoint, how far its NoThink hidden states have moved and in which
-  direction — against the base model's own axes and against matched control directions.</p>
+  direction — against the base model's own axes and against matched control directions. Along a
+  matched control axis <code>v_ref</code> the same drift is absent, so what follows is specific to
+  <code>v_leak</code> rather than a generic shift.</p>
 
   <figure>
     <div class="fig-img"><img src="static/main_figure.png"
-      alt="Four panels relating NoThink drift to accuracy at layer 20 across fifteen checkpoints."></div>
-    <figcaption><b>(a)</b> Cosine between a checkpoint's NoThink drift and <code>v_leak</code>:
-    every checkpoint that gains accuracy sits far above the placebo band. <b>(b)</b> The same drift
-    as a paired effect size, growing with accuracy. <b>(c)</b> The identical measurement along a
-    matched control axis <code>v_ref</code> stays inside the band, so the alignment is specific to
-    <code>v_leak</code> and not a generic shift. <b>(d)</b> Reasoning-marker density in the output
-    rises along the same path — the internal drift is visible in the text.</figcaption>
+      alt="Three panels relating NoThink drift to accuracy at layer 20 across fifteen checkpoints."></div>
+    <figcaption><b>(a)</b> Cosine between a checkpoint's NoThink drift and <code>v_leak</code> at
+    layer 20: the checkpoints that gain accuracy sit close to 1, while those that do not stay near
+    0. <b>(b)</b> The same drift as a paired effect size, growing with accuracy.
+    <b>(c)</b> Reasoning-marker density in the output rises along the same path — the internal
+    drift is visible in the text the model writes.</figcaption>
   </figure>
 
   <figure>
@@ -342,9 +343,9 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
 <!-- ============ 3 ============ -->
 <section>
   <h2><span class="num">03</span>Does the gain depend on leakage? Removing it by counter-steering</h2>
-  <p>The converse test: take a post-trained checkpoint and subtract exactly its drift along
+  <p>The converse test: take a post-trained checkpoint and subtract its drift along
   <code>v_leak</code>, leaving every other direction of the update untouched. If the gain were an
-  independent NoThink skill, it should survive.</p>
+  independent NoThink capability, it should survive.</p>
 
   <figure>
     <div class="fig-img"><img src="static/counter_steer.png"
