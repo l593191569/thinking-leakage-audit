@@ -10,24 +10,24 @@
 <meta property="og:type" content="website">
 <style>
 :root{
-  --bg:#fcfcfa; --surface:#ffffff; --border:#e3e1dc; --border-strong:#cbc8c1;
+  --bg:#ffffff; --surface:#f7f8fa; --border:#e4e6ea; --border-strong:#c9ccd2;
   --fg:#1c1b19; --fg-muted:#5f5c56; --fg-faint:#86827b;
-  --accent:#9a2b2b; --accent-soft:#f6eceb; --link:#8a2727;
+  --accent:#1b4ea0; --accent-soft:#eef3fb; --link:#17458f; --dag-red:#9a2b2b;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#17171a; --surface:#1f1f23; --border:#32323a; --border-strong:#44444e;
+    --bg:#15161a; --surface:#1d1f25; --border:#2f323a; --border-strong:#434750;
     --fg:#eceae6; --fg-muted:#aba79f; --fg-faint:#827e76;
-    --accent:#e2817c; --accent-soft:#2a2023; --link:#e49a94;
+    --accent:#7fb0f0; --accent-soft:#17202e; --link:#8ebcf5; --dag-red:#e2817c;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#17171a; --surface:#1f1f23; --border:#32323a; --border-strong:#44444e;
+  --bg:#15161a; --surface:#1d1f25; --border:#2f323a; --border-strong:#434750;
   --fg:#eceae6; --fg-muted:#aba79f; --fg-faint:#827e76;
-  --accent:#e2817c; --accent-soft:#2a2023; --link:#e49a94;
+  --accent:#7fb0f0; --accent-soft:#17202e; --link:#8ebcf5; --dag-red:#e2817c;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -75,6 +75,19 @@ p{margin:0 0 15px}
 p:last-child{margin-bottom:0}
 code{font-family:var(--mono); font-size:.88em; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1px 5px}
 
+/* ---------- key takeaway ---------- */
+.kt-section{padding:38px 0}
+.kt{
+  border:1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  background:var(--accent-soft); border-radius:11px; padding:22px 24px;
+}
+.kt-label{
+  display:block; font-family:var(--mono); font-size:11px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:10px;
+}
+.kt p{margin:0; font-size:17.5px; line-height:1.62}
+.kt strong{font-weight:700; color:var(--accent)}
+
 /* ---------- definition callout ---------- */
 .def{
   border:1px solid var(--border-strong); border-left:3px solid var(--accent);
@@ -101,22 +114,22 @@ figure{margin:0 0 26px}
 figure:last-of-type{margin-bottom:0}
 .fig-img{background:#fff; border:1px solid var(--border); border-radius:9px; padding:14px; overflow-x:auto}
 .fig-img img{display:block; width:100%; height:auto; min-width:520px}
-.fig-svg{background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:18px 14px; overflow-x:auto}
+.fig-svg{background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:18px 14px; overflow-x:auto}
 .fig-svg svg{display:block; width:100%; height:auto; max-width:560px; margin:0 auto; min-width:430px}
 figcaption{margin-top:11px; font-size:14.5px; color:var(--fg-muted); line-height:1.55}
 figcaption b{color:var(--fg); font-weight:600}
 
 /* dag */
-.dag-node{fill:var(--surface); stroke:var(--fg); stroke-width:1.5}
-.dag-node-cut{fill:var(--surface); stroke:var(--accent); stroke-width:2.4}
+.dag-node{fill:var(--bg); stroke:var(--fg); stroke-width:1.5}
+.dag-node-cut{fill:var(--bg); stroke:var(--dag-red); stroke-width:2.4}
 .dag-label{fill:var(--fg); font-family:var(--serif); font-style:italic; font-size:17px; text-anchor:middle; dominant-baseline:central}
 .dag-edge{stroke:var(--fg); stroke-width:1.5; fill:none}
 .dag-edge-cut{stroke:var(--fg-faint); stroke-width:1.5; fill:none; stroke-dasharray:5 4}
-.dag-slash{stroke:var(--accent); stroke-width:2.4; stroke-linecap:round}
+.dag-slash{stroke:var(--dag-red); stroke-width:2.4; stroke-linecap:round}
 .dag-head{fill:var(--fg)}
 .dag-head-muted{fill:var(--fg-faint)}
 .dag-panel{fill:var(--fg-muted); font-family:var(--serif); font-style:italic; font-size:14px; text-anchor:middle}
-.dag-do{fill:var(--accent); font-family:var(--mono); font-size:12px; text-anchor:middle}
+.dag-do{fill:var(--dag-red); font-family:var(--mono); font-size:12px; text-anchor:middle}
 
 /* ---------- formula ---------- */
 .formula{
@@ -171,6 +184,18 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
       Rollouts</a>
   </nav>
 </header>
+
+<!-- ============ key takeaway ============ -->
+<section class="kt-section">
+  <div class="kt">
+    <span class="kt-label">Key takeaway</span>
+    <p>Across three models and three post-training methods on competition math benchmarks, we find
+    that leakage is <strong>real</strong>, <strong>causal</strong>, and <strong>substantial</strong>:
+    behavioral and representational analyses reveal shifts toward Think, steering the base model
+    along this direction reproduces most of the post-training accuracy gain, and counter-steering a
+    checkpoint removes a substantial share of what it gains.</p>
+  </div>
+</section>
 
 <!-- ============ definition ============ -->
 <section>
@@ -327,7 +352,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
     <figcaption>Counter-steering. Each arrow starts at a post-trained checkpoint and ends where that
     same checkpoint lands once its drift along <code>v_leak</code> is removed. Every arrow points
     back toward the base model in both accuracy and marker density, across three model families and
-    four post-training methods.</figcaption>
+    three post-training methods.</figcaption>
   </figure>
 
   <div class="takeaway">
@@ -411,13 +436,15 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
 <!-- ============ citation ============ -->
 <section>
   <h2>Citation</h2>
-<pre>@inproceedings{liu2027thinkingleakage,
-  title     = {Thinking Leakage: A Causal Audit of NoThink Post-Training
-               in Hybrid Reasoning Models},
-  author    = {Zehao Liu and Vasant G. Honavar},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2609.28682},
+<pre>@misc{liu2026thinkingleakagecausalaudit,
+  title         = {Thinking Leakage: A Causal Audit of NoThink Post-Training
+                   in Hybrid Reasoning Models},
+  author        = {Zehao Liu and Vasant G. Honavar},
+  year          = {2026},
+  eprint        = {2609.28682},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2609.28682},
 }</pre>
 </section>
 
