@@ -1,7 +1,7 @@
 <h1 align="center">
   Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models
   <br>
-  <small>ICLR 2027</small>
+  <sub>ICLR 2027</sub>
 </h1>
 
 <p align="center">
