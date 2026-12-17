@@ -1,8 +1,8 @@
 <h1 align="center">
   Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models
+  <br>
+  <small>ICLR 2027</small>
 </h1>
-
-<p align="center"><sub>ICLR 2027</sub></p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.28682"><img src="https://img.shields.io/badge/📄%20Paper-arXiv-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
