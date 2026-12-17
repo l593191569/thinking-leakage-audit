@@ -42,19 +42,17 @@ a:hover{border-bottom-color:var(--link)}
 var{font-family:var(--serif); font-style:italic; font-size:1.05em}
 
 /* ---------- header ---------- */
-header{padding:64px 0 36px; text-align:center; border-bottom:1px solid var(--border)}
-.venue{
-  display:inline-block; font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--accent); background:var(--accent-soft);
-  border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  border-radius:999px; padding:5px 13px; margin-bottom:22px;
+header{padding:58px 0 36px; text-align:center; border-bottom:1px solid var(--border)}
+.venue-line{
+  margin:14px 0 0; font-size:13.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--accent); font-weight:500;
 }
 h1{
   font-family:var(--serif); font-weight:600; font-size:clamp(28px,5.2vw,40px);
   line-height:1.2; letter-spacing:-.015em; margin:0 0 6px;
 }
 h1 .sub{display:block; font-size:.62em; font-weight:400; color:var(--fg-muted); margin-top:12px; letter-spacing:0}
-.authors{margin:22px 0 4px; font-size:16px}
+.authors{margin:16px 0 4px; font-size:16px}
 .affil{color:var(--fg-faint); font-size:14.5px; margin:0}
 .links{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:26px}
 .btn{
@@ -113,6 +111,8 @@ code{font-family:var(--mono); font-size:.88em; background:var(--surface); border
 figure{margin:0 0 26px}
 figure:last-of-type{margin-bottom:0}
 .fig-img{background:#fff; border:1px solid var(--border); border-radius:9px; padding:14px; overflow-x:auto}
+.fig-img.narrow{max-width:var(--fw,520px); margin-inline:auto}
+.fig-img.narrow img{min-width:0}
 .fig-img img{display:block; width:100%; height:auto; min-width:520px}
 .fig-svg{background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:18px 14px; overflow-x:auto}
 .fig-svg svg{display:block; width:100%; height:auto; max-width:560px; margin:0 auto; min-width:430px}
@@ -163,10 +163,10 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
 <div class="wrap">
 
 <header>
-  <span class="venue">ICLR 2027</span>
   <h1>Thinking Leakage
     <span class="sub">A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models</span>
   </h1>
+  <p class="venue-line">ICLR 2027</p>
   <p class="authors">Zehao Liu &nbsp;·&nbsp; Vasant G. Honavar</p>
   <p class="affil">Pennsylvania State University</p>
   <nav class="links">
@@ -304,12 +304,14 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
   </figure>
 
   <figure>
-    <div class="fig-img"><img src="static/vleak_geometry.png"
-      alt="Geometry of v_leak at layer 20 and the Think-NoThink angle at every layer."></div>
-    <figcaption><b>(a)</b> <code>v_leak</code> is the gap between the base model's Think and NoThink
-    centroids. As GRPO proceeds the NoThink centroid slides toward the Think centroid and the gap
-    falls from 15.43 to 7.18 — over half the original mode gap is gone by step 500.
-    <b>(b)</b> The angle between the two modes closes at every depth.</figcaption>
+    <div class="fig-img narrow" style="--fw:660px"><img src="static/vleak_geometry.png"
+      alt="Pooled Think and NoThink centroids at layer 20 for the base model and two GRPO checkpoints, with the v_leak segment shrinking."></div>
+    <figcaption>The leakage axis. Dashed arrows are pooled centroids drawn from the
+    origin: brown is the base model's Think centroid, and the three blue ones are the NoThink
+    centroid for the base model, GRPO@200 and GRPO@500. The solid segment joining each NoThink tip
+    to the Think tip is that checkpoint's <code>v_leak</code>. As GRPO proceeds the NoThink centroid
+    swings toward the Think centroid and <code>v_leak</code> shortens from 15.43 to 7.18 &mdash;
+    over half the base mode gap is gone by step 500.</figcaption>
   </figure>
 
   <div class="takeaway">
@@ -326,7 +328,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
   stream at layer 20 and sweep the dose.</p>
 
   <figure>
-    <div class="fig-img"><img src="static/steer_sweep.png"
+    <div class="fig-img narrow" style="--fw:470px"><img src="static/steer_sweep.png"
       alt="Reasoning-marker density against accuracy for the base model steered along v_leak at increasing doses."></div>
     <figcaption>Steering dose-response. Crosses are the untrained base model in NoThink, stars its
     Think mode, and the diamond paths are the same base model steered along <code>v_leak</code> at
@@ -348,7 +350,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
   independent NoThink capability, it should survive.</p>
 
   <figure>
-    <div class="fig-img"><img src="static/counter_steer.png"
+    <div class="fig-img narrow" style="--fw:470px"><img src="static/counter_steer.png"
       alt="Reasoning-marker density against accuracy; arrows show each checkpoint moving back toward the base when counter-steered."></div>
     <figcaption>Counter-steering. Each arrow starts at a post-trained checkpoint and ends where that
     same checkpoint lands once its drift along <code>v_leak</code> is removed. Every arrow points
@@ -369,7 +371,7 @@ footer{padding:32px 0 56px; color:var(--fg-faint); font-size:13.5px; text-align:
   which separates the part of the gain that rides on engagement from the part that does not.</p>
 
   <figure>
-    <div class="fig-img"><img src="static/decomp.png"
+    <div class="fig-img narrow" style="--fw:540px"><img src="static/decomp.png"
       alt="Schematic of the 2x2 accuracy decomposition into R0, R1, L_base, L_trained and Delta."></div>
     <figcaption>The decomposition. <var>Y</var><sub>0,0</sub> is the base model at base engagement
     and <var>Y</var><sub>1,1</sub> the post-trained checkpoint at its own engagement;

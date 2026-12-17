@@ -2,8 +2,9 @@
   Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models
 </h1>
 
+<p align="center"><sub>ICLR 2027</sub></p>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/ICLR-2027-1b4ea0" alt="ICLR 2027">
   <a href="https://arxiv.org/abs/2609.28682"><img src="https://img.shields.io/badge/📄%20Paper-arXiv-b31b1b?logo=arxiv&logoColor=white" alt="Paper"></a>
   <a href="https://l593191569.github.io/thinking-leakage-audit/"><img src="https://img.shields.io/badge/🌐%20Project%20Page-1b4ea0" alt="Project Page"></a>
   <a href="https://huggingface.co/zml5418"><img src="https://img.shields.io/badge/🤗%20Model%20Weights-HuggingFace-yellow" alt="Model Weights"></a>
